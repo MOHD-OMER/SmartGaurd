@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, pager %}
+{% block title %}Audit log{% endblock %}
+{% block sub %}Who changed what. Entries name people by number only, so nothing personal remains after a deletion.{% endblock %}
+{% block content %}
+<section class="card">
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Time</th><th>By</th><th>Action</th><th>Target</th></tr></thead>
+    <tbody>{% for ts, actor, action, target in rows %}
+      <tr><td class="mono">{{ ts | dt }}</td><td><span class="chip">{{ actor }}</span></td>
+          <td><b>{{ action | replace("_", " ") | capitalize }}</b></td><td class="muted">{{ target or "—" }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {{ pager(page_no, pages, total ~ (" entry" if total == 1 else " entries")) }}
+  {% else %}
+  <div class="empty">{{ icon("shield") }}<b>No changes recorded yet</b>Enrollments, deletions, camera changes, exports and backups are listed here.</div>
+  {% endif %}
+</section>
+{% endblock %}

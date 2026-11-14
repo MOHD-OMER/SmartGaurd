@@ -1,0 +1,17 @@
+{% from "_macros.html" import icon, chip %}
+{% if events %}
+<ul class="log">
+  {% for ev in events %}
+  <li class="{{ 'unknown' if ev.type == 'unknown' else 'known' }}">
+    <time datetime="{{ ev.ts }}" title="{{ ev.ts | dt }}">{{ ev.ts | clock }}</time>
+    {{ chip(ev.type) }}
+    <div class="what">
+      {% if ev.person_id %}<b><a href="/people/{{ ev.person_id }}">{{ ev.person }}</a></b>{% else %}<b>Unknown person</b>{% endif %}
+      <small>{{ ev.camera }} · {{ ev.ts | ago }}</small>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty">{{ icon("list") }}<b>Nothing logged yet</b>Detections appear here the moment a camera sees a face.</div>
+{% endif %}

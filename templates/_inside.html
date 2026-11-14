@@ -1,0 +1,14 @@
+{% from "_macros.html" import icon, avatar %}
+{% if inside %}
+<ul class="log">
+  {% for p in inside %}
+  <li class="known">
+    <time datetime="{{ p.ts }}" title="{{ p.ts | dt }}">{{ p.ts | clock }}</time>
+    <span class="chip chip-known">{{ icon("entry") }}In</span>
+    <a class="who" href="/people/{{ p.id }}">{{ avatar(p.name, p.id) }}<div><b>{{ p.name }}</b><small>via {{ p.camera }}</small></div></a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty">{{ icon("users") }}<b>Nobody is logged as inside</b>This fills in when a camera set to direction “in” recognizes someone.</div>
+{% endif %}

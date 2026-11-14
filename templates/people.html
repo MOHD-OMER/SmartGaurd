@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, avatar %}
+{% block title %}People{% endblock %}
+{% block sub %}{{ total }} enrolled. Only people who gave consent are recognized.{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="/people/new">{{ icon("plus") }}Enroll person</a>{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <form class="search" method="get" role="search">
+      {{ icon("search") }}<input type="search" name="q" value="{{ q }}" placeholder="Search name, phone or flat" aria-label="Search people">
+    </form>
+    <span class="spacer"></span>
+    {% if q %}<a class="btn btn-sm" href="/people">Clear search</a>{% endif %}
+  </div>
+  {% if people %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Person</th><th>Flat</th><th>Role</th><th>Phone</th><th class="num">Face samples</th><th>Last seen</th><th><span class="sr">Open</span></th></tr></thead>
+      <tbody>
+        {% for p in people %}
+        <tr>
+          <td><a class="who" href="/people/{{ p.id }}">{{ avatar(p.name, p.id) }}<div><b>{{ p.name }}</b><small>Enrolled {{ p.created | day }}</small></div></a></td>
+          <td>{{ p.flat or "—" }}</td>
+          <td><span class="chip">{{ p.role }}</span></td>
+          <td class="mono">{{ p.phone }}</td>
+          <td class="num">{{ p.samples }}</td>
+          <td>{{ p.last_seen | ago }}</td>
+          <td class="tight"><a class="btn btn-sm" href="/people/{{ p.id }}">Open</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif q %}
+  <div class="empty">{{ icon("search") }}<b>No one matches “{{ q }}”</b>Try a different name, phone number or flat.</div>
+  {% else %}
+  <div class="empty">{{ icon("users") }}<b>Nobody is enrolled yet</b>Enroll residents and staff so the cameras can recognize them.<br><a class="btn btn-primary" href="/people/new">{{ icon("plus") }}Enroll the first person</a></div>
+  {% endif %}
+</section>
+{% endblock %}

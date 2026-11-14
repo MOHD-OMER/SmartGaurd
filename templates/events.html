@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, chip, pager %}
+{% block title %}Events{% endblock %}
+{% block sub %}Every detection, newest first. Entries older than {{ retention }} days are deleted automatically.{% endblock %}
+{% block actions %}<a class="btn" href="/events.csv{{ '?' ~ query if query }}">{{ icon("download") }}Export CSV</a>{% endblock %}
+{% block content %}
+<section class="card">
+  <form class="filters" method="get">
+    <label class="field"><span>Type</span><select name="type"><option value="">All types</option>
+      {% for t in event_types %}<option value="{{ t }}" {{ 'selected' if filters.type == t }}>{{ {"recognized": "Seen"}.get(t, t | capitalize) }}</option>{% endfor %}</select></label>
+    <label class="field"><span>Camera</span><select name="camera"><option value="">All cameras</option>
+      {% for c in cameras %}<option value="{{ c.id }}" {{ 'selected' if filters.camera == c.id | string }}>{{ c.name }}</option>{% endfor %}</select></label>
+    <label class="field"><span>Person</span><input type="search" name="q" value="{{ filters.q }}" placeholder="Name"></label>
+    <label class="field"><span>From</span><input type="date" name="date_from" value="{{ filters.date_from }}"></label>
+    <label class="field"><span>To</span><input type="date" name="date_to" value="{{ filters.date_to }}"></label>
+    <div class="actions"><button class="btn btn-primary">Apply</button>{% if query %}<a class="btn" href="/events">Reset</a>{% endif %}</div>
+  </form>
+  {% if events %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Time</th><th>Type</th><th>Person</th><th>Camera</th><th class="num">Match</th></tr></thead>
+    <tbody>{% for ev in events %}
+      <tr>
+        <td class="mono {{ 'rail-unknown' if ev.type == 'unknown' else 'rail-known' }}">{{ ev.ts | dt }}</td>
+        <td>{{ chip(ev.type) }}</td>
+        <td>{% if ev.person_id %}<a href="/people/{{ ev.person_id }}"><b>{{ ev.person }}</b></a>{% else %}<span class="muted">Unknown person</span>{% endif %}</td>
+        <td>{{ ev.camera }}</td>
+        <td class="num mono">{{ '%.0f%%' | format(ev.confidence * 100) if ev.person_id and ev.confidence is not none else '—' }}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {{ pager(page_no, pages, total ~ (" event" if total == 1 else " events"), query) }}
+  {% elif query %}
+  <div class="empty">{{ icon("search") }}<b>No events match these filters</b><a class="btn" href="/events">Reset filters</a></div>
+  {% else %}
+  <div class="empty">{{ icon("list") }}<b>Nothing logged yet</b>Detections appear here once a camera is running.</div>
+  {% endif %}
+</section>
+{% endblock %}

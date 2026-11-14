@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Enroll a person{% endblock %}
+{% block sub %}Photos are turned into a face template and then discarded. They are never saved.{% endblock %}
+{% block actions %}<a class="btn" href="/people">Cancel</a>{% endblock %}
+{% block content %}
+{% if error %}
+<div class="note note-err" role="alert">{{ icon("alert") }}<div><b>{{ error }}</b>
+  {% if skipped %}<ul>{% for s in skipped %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}</div></div>
+{% endif %}
+<form method="post" action="/people" enctype="multipart/form-data" class="cols">
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>1. Details</h2></div>
+      <div class="card-body">
+        <label class="field"><span>Full name</span><input type="text" name="name" value="{{ form.name }}" maxlength="80" required autocomplete="off"></label>
+        <div class="field-row">
+          <label class="field"><span>Phone</span><input type="tel" name="phone" value="{{ form.phone }}" pattern="\+?\d{10,15}" placeholder="9876543210" required autocomplete="off"><small>10–15 digits.</small></label>
+          <label class="field"><span>Flat no.</span><input type="text" name="flat" value="{{ form.flat }}" maxlength="20" placeholder="A-101" autocomplete="off"><small>Optional.</small></label>
+        </div>
+        <label class="field"><span>Role</span>
+          <select name="role">{% for r in roles %}<option value="{{ r }}" {{ 'selected' if form.role == r }}>{{ r | capitalize }}</option>{% endfor %}</select></label>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>2. Face photos</h2></div>
+      <div class="card-body">
+        <label class="drop" data-drop>
+          {{ icon("upload") }}
+          <b>Choose 3 to 5 photos</b>
+          <small data-drop-status>or drop them here. Up to {{ max_photos }}, one face in each.</small>
+          <input type="file" name="photos" accept="image/*" multiple required>
+        </label>
+        <div class="thumbs" data-thumbs></div>
+        <details class="gap-top"><summary>What makes a good photo?</summary>
+          <ul><li>Only this person in the picture, looking at the camera.</li><li>Slightly different angles: straight on, a little left, a little right.</li><li>Sharp and well lit from the front, similar to where the camera is.</li><li>No sunglasses or mask.</li></ul></details>
+      </div>
+    </section>
+  </div>
+  <div class="stack">
+    <section class="consent">
+      <span class="eyebrow">3. Consent notice · {{ consent_version }}</span>
+      <p>{{ consent_text }}</p>
+    </section>
+    <section class="card">
+      <div class="card-body">
+        <p class="muted">Read the notice to the person, or let them read it.</p>
+        <label class="check gap-top"><input type="checkbox" name="consent" value="yes" required><span>They have read the notice and agreed.</span></label>
+        <button class="btn btn-primary btn-block gap-top">Enroll person</button>
+      </div>
+    </section>
+  </div>
+</form>
+{% endblock %}

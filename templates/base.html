@@ -1,0 +1,53 @@
+{% from "_macros.html" import icon %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · {{ app_name }}</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="brand" href="/">{{ icon("logo") }}<b>{{ app_name | upper }}</b></a>
+    <nav class="nav" aria-label="Main">
+      {% set groups = [
+        ("MONITOR", [("/", "dashboard", "Dashboard"), ("/live", "video", "Live view"), ("/events", "list", "Events")]),
+        ("MANAGE", [("/people", "users", "People"), ("/cameras", "video", "Cameras")]),
+        ("SYSTEM", [("/audit", "shield", "Audit log"), ("/settings", "settings", "Settings")]),
+      ] %}
+      {% for label, links in groups %}
+      <div class="nav-group"><span>{{ label }}</span>
+        {% for href, ic, text in links %}
+        {% set on = path == href or (href != "/" and path.startswith(href)) %}
+        <a href="{{ href }}" class="{{ 'active' if on }}" {% if on %}aria-current="page"{% endif %}>{{ icon(ic) }}{{ text }}</a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </nav>
+    <div class="side-foot">
+      <strong><i class="dot" data-cams-dot></i><span data-cams-summary>Cameras</span></strong>
+      <div>v{{ version }} · on-premise</div>
+      <form method="post" action="/logout"><button class="btn-link">{{ icon("logout") }}Sign out</button></form>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-sm menu-btn" type="button" data-menu aria-label="Open menu">{{ icon("menu") }}</button>
+      <div>
+        <h1>{{ self.title() }}</h1>
+        <p class="sub">{% block sub %}{% endblock %}</p>
+      </div>
+      <span class="spacer"></span>
+      {% block actions %}{% endblock %}
+      <span class="clock" data-clock></span>
+    </header>
+    <main class="content stack">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+{% include "_overlays.html" %}
+<script src="/static/app.js" defer></script>
+</body>
+</html>

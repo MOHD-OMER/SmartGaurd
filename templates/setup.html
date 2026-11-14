@@ -1,0 +1,10 @@
+{% extends "_auth.html" %}
+{% block title %}First-time setup{% endblock %}
+{% block form %}
+<h2>Create the admin password</h2>
+<p class="lead">This is the first start. Choose the password for the <b>admin</b> account. Keep it somewhere safe.</p>
+{% if error %}<div class="note note-err" role="alert">{{ icon("alert") }}<span>{{ error }}</span></div>{% endif %}
+<label class="field"><span>New password</span><input type="password" name="password" minlength="{{ min_password }}" autocomplete="new-password" required autofocus><small>At least {{ min_password }} characters.</small></label>
+<label class="field"><span>Type it again</span><input type="password" name="confirm" minlength="{{ min_password }}" autocomplete="new-password" required></label>
+<button class="btn btn-primary btn-block">Create password and continue</button>
+{% endblock %}

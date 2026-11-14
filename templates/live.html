@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, cam %}
+{% block title %}Live view{% endblock %}
+{% block sub %}Blue box: recognized. Orange box: unknown.{% endblock %}
+{% block content %}
+{% if cameras %}
+<div class="cols">
+  <div class="cams">{% for c in cameras %}{{ cam(c) }}{% endfor %}</div>
+  <section class="card">
+    <div class="card-head"><h2>Logbook</h2><span class="spacer"></span><span class="chip chip-ok"><i class="dot dot-ok dot-pulse"></i>Live</span></div>
+    <div data-refresh="/partials/activity?limit=14">{% include "_activity.html" %}</div>
+  </section>
+</div>
+{% else %}
+<section class="card"><div class="empty">{{ icon("video") }}<b>No cameras yet</b>Add a webcam or an RTSP stream and its picture shows up here.<br><a class="btn btn-primary" href="/cameras">{{ icon("plus") }}Add a camera</a></div></section>
+{% endif %}
+{% endblock %}

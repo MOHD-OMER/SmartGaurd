@@ -1,0 +1,28 @@
+{% from "_macros.html" import icon %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · {{ app_name }}</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="auth">
+  <section class="auth-art">
+    <span class="brand">{{ icon("logo") }}<b>{{ app_name | upper }}</b></span>
+    <i class="frame" aria-hidden="true"></i>
+    <h1>Know who is at the <em>gate.</em></h1>
+    <p>Face recognition for your building's entrances. It runs on this computer, and the face data never leaves the premises.</p>
+    <div class="auth-facts"><span>ON-PREMISE</span><span>NO CLOUD</span><span>CONSENT FIRST</span><span>NO PHOTOS STORED</span></div>
+  </section>
+  <section class="auth-form">
+    <form method="post" action="{{ path }}">
+      {% block form %}{% endblock %}
+      <footer>{{ app_name }} v{{ version }}</footer>
+    </form>
+  </section>
+</div>
+</body>
+</html>

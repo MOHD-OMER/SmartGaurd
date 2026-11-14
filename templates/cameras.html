@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, cam %}
+{% block title %}Cameras{% endblock %}
+{% block sub %}Each camera runs on its own and reconnects by itself if the stream drops.{% endblock %}
+{% block content %}
+<div class="cols">
+  <div class="stack">
+    {% if cameras %}
+    {% for c in cameras %}
+    <section class="card">
+      <div class="card-body">
+        {{ cam(c) }}
+        <div class="row gap-top">
+          <div class="grow"><span class="eyebrow">Source</span><div class="code gap-xs">{{ c.source }}</div></div>
+          <form method="post" action="/cameras/{{ c.id }}/delete"
+                data-confirm="{{ c.name }} will stop and be removed. Events it already logged are kept."
+                data-confirm-title="Remove {{ c.name }}?" data-confirm-ok="Remove camera">
+            <button class="btn btn-danger btn-sm">{{ icon("trash") }}Remove</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    {% endfor %}
+    {% else %}
+    <section class="card"><div class="empty">{{ icon("video") }}<b>No cameras yet</b>Use the form to add a webcam or an IP camera stream.</div></section>
+    {% endif %}
+  </div>
+
+  <section class="card">
+    <div class="card-head"><h2>Add a camera</h2></div>
+    <form method="post" action="/cameras" class="card-body">
+      <label class="field"><span>Name</span><input type="text" name="name" maxlength="40" placeholder="Main gate in" required autocomplete="off"></label>
+      <label class="field"><span>Source</span><input type="text" name="source" maxlength="500" placeholder="0  or  rtsp://user:pass@192.168.1.64:554/…" required autocomplete="off" spellcheck="false">
+        <small>Use <span class="code">0</span> for a USB webcam, or the camera's RTSP address.</small></label>
+      <div class="field-row">
+        <label class="field"><span>Zone</span><select name="zone">{% for z in zones %}<option value="{{ z }}">{{ z | capitalize }}</option>{% endfor %}</select></label>
+        <label class="field"><span>Direction</span><select name="direction">
+          <option value="in">In: logs an entry</option><option value="out">Out: logs an exit</option><option value="both" selected>Both: logs a sighting</option></select></label>
+      </div>
+      <button class="btn btn-primary btn-block gap-top">{{ icon("plus") }}Add camera</button>
+      <details class="gap-top"><summary>RTSP addresses for common brands</summary>
+        <p>Hikvision / Prama<br><span class="code">rtsp://user:pass@IP:554/Streaming/Channels/101</span></p>
+        <p>CP Plus / Dahua<br><span class="code">rtsp://user:pass@IP:554/cam/realmonitor?channel=1&amp;subtype=0</span></p>
+        <p>Write <span class="code">@</span> in a password as <span class="code">%40</span>. If the address plays in VLC, it works here.</p></details>
+      <details class="gap-top"><summary>Where to mount it</summary>
+        <p>Near face height, facing people as they walk towards it, with light on their faces. Use one camera for “in” and one for “out” to track who is inside.</p></details>
+    </form>
+  </section>
+</div>
+{% endblock %}

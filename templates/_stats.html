@@ -1,0 +1,6 @@
+<div class="stats">
+  <div class="stat stat-ink"><span class="eyebrow">Inside now</span><span class="stat-num">{{ stats.inside }}</span><span class="stat-note">of {{ stats.people }} enrolled</span></div>
+  <div class="stat stat-known"><span class="eyebrow">Recognized today</span><span class="stat-num">{{ stats.known_today }}</span><span class="stat-note">entries, exits and sightings</span></div>
+  <div class="stat stat-unknown"><span class="eyebrow">Unknown today</span><span class="stat-num">{{ stats.unknown_today }}</span><span class="stat-note">faces not enrolled</span></div>
+  <div class="stat"><span class="eyebrow">Cameras online</span><span class="stat-num">{{ stats.cams_online }}<small> / {{ stats.cams_total }}</small></span><span class="stat-note">{% if stats.cams_total == 0 %}none added yet{% elif stats.cams_online == stats.cams_total %}all streams healthy{% else %}{{ stats.cams_total - stats.cams_online }} need attention{% endif %}</span></div>
+</div>

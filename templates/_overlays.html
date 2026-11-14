@@ -1,0 +1,12 @@
+{% from "_macros.html" import icon %}
+<div class="toasts" aria-live="polite">
+  {% if flash_ok %}<div class="toast" data-toast>{{ icon("check") }}<span>{{ flash_ok }}</span><button type="button" aria-label="Dismiss">&times;</button></div>{% endif %}
+  {% if flash_err %}<div class="toast err" data-toast data-sticky>{{ icon("alert") }}<span>{{ flash_err }}</span><button type="button" aria-label="Dismiss">&times;</button></div>{% endif %}
+</div>
+<dialog id="confirm">
+  <div class="body"><h3 data-confirm-title>Are you sure?</h3><p data-confirm-text></p></div>
+  <div class="actions">
+    <button class="btn" type="button" data-confirm-cancel>Cancel</button>
+    <button class="btn btn-danger" type="button" data-confirm-ok>Confirm</button>
+  </div>
+</dialog>

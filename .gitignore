@@ -1,0 +1,13 @@
+# Personal data: enrolled faces, logs, admin password, backups, live frames. Never commit.
+data/
+
+# Local environment and tooling
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.impeccable/
+dist/
+
+# Internal business plan, not part of the product
+face_recognition_product_plan.txt

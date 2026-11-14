@@ -1,0 +1,3 @@
+*.bat text eol=crlf
+*.onnx binary
+*.woff2 binary

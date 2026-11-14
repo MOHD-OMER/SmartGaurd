@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, avatar, chip %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block sub %}Person #{{ p.id }}{% endblock %}
+{% block actions %}<a class="btn" href="/people">All people</a>{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="card-body profile">
+    {{ avatar(p.name, p.id, large=true) }}
+    <div class="grow">
+      <h2>{{ p.name }}</h2>
+      <div class="tags">
+        <span class="chip">{{ p.role }}</span>
+        {% if p.flat %}<span class="chip">Flat {{ p.flat }}</span>{% endif %}
+        {% if p.inside %}<span class="chip chip-known">{{ icon("entry") }}Inside now</span>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cols">
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Recent activity</h2><span class="spacer"></span><a class="more" href="/events?q={{ p.name | urlencode }}">All their events {{ icon("chevron") }}</a></div>
+      {% if events %}
+      <div class="table-wrap"><table>
+        <thead><tr><th>Time</th><th>Type</th><th>Camera</th><th class="num">Match</th></tr></thead>
+        <tbody>{% for ev in events %}
+          <tr><td class="mono rail-known">{{ ev.ts | dt }}</td><td>{{ chip(ev.type) }}</td><td>{{ ev.camera }}</td>
+              <td class="num mono">{{ '%.0f%%' | format(ev.confidence * 100) if ev.confidence is not none else '—' }}</td></tr>
+        {% endfor %}</tbody>
+      </table></div>
+      {% else %}
+      <div class="empty">{{ icon("recognized") }}<b>Not seen yet</b>They will show up here once a camera recognizes them.</div>
+      {% endif %}
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Details</h2></div>
+      <div class="card-body">
+        <dl class="kv">
+          <dt>Phone</dt><dd class="mono">{{ p.phone }}</dd>
+          <dt>Flat</dt><dd>{{ p.flat or "—" }}</dd>
+          <dt>Enrolled</dt><dd>{{ p.created | dt }}</dd>
+          <dt>Last seen</dt><dd>{{ p.last_seen | ago }}</dd>
+          <dt>Times seen</dt><dd>{{ p.sightings }}</dd>
+          <dt>Consent</dt><dd>{% if consent %}{{ consent[0] }}, given {{ consent[1] | day }}{% else %}—{% endif %}</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Face samples</h2><span class="spacer"></span><span class="chip">{{ p.samples }} stored</span></div>
+      <div class="card-body">
+        <p class="muted">Not recognized reliably? Add a few more photos taken where the camera is.</p>
+        <form method="post" action="/people/{{ p.id }}/photos" enctype="multipart/form-data" class="gap-top">
+          <label class="drop" data-drop>
+            {{ icon("upload") }}<b>Add photos</b><small data-drop-status>Up to {{ max_photos }}, one face in each.</small>
+            <input type="file" name="photos" accept="image/*" multiple required>
+          </label>
+          <div class="thumbs" data-thumbs></div>
+          <button class="btn btn-block gap-top">Add face samples</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Delete this person</h2></div>
+      <div class="card-body">
+        <p class="muted">Removes their face template and every log entry about them, immediately. Use this when they move out or withdraw consent.</p>
+        <form method="post" action="/people/{{ p.id }}/delete" class="gap-top"
+              data-confirm="{{ p.name }}'s face template and all their log entries will be deleted. This cannot be undone."
+              data-confirm-title="Delete {{ p.name }}?" data-confirm-ok="Delete everything">
+          <button class="btn btn-danger">{{ icon("trash") }}Delete person and data</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

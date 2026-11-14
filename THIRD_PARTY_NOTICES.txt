@@ -1,0 +1,23 @@
+SmartGaurd uses the following third-party components.
+
+Bundled in this package
+  YuNet face detection model (models/face_detection_yunet_2023mar.onnx)
+      MIT License, (c) 2020 Shiqi Yu - full text in licenses/YuNet-LICENSE.txt
+      Source: https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+  SFace face recognition model (models/face_recognition_sface_2021dec.onnx)
+      Apache License 2.0 - full text in licenses/SFace-LICENSE.txt
+      Source: https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface
+  IBM Plex Sans and IBM Plex Mono fonts (static/fonts/ibm-plex-*.woff2)
+      SIL Open Font License 1.1, (c) IBM Corp. - full text in licenses/IBM-Plex-OFL.txt
+  Barlow Semi Condensed font (static/fonts/barlow-semi-condensed-*.woff2)
+      SIL Open Font License 1.1, (c) The Barlow Project Authors - full text in licenses/Barlow-OFL.txt
+
+Downloaded by install.bat (not bundled)
+  opencv-python     Apache License 2.0 (its wheels include FFmpeg under LGPL 2.1)
+  NumPy             BSD 3-Clause
+  FastAPI           MIT
+  Starlette         BSD 3-Clause
+  Uvicorn           BSD 3-Clause
+  python-multipart  Apache License 2.0
+  Jinja2            BSD 3-Clause
+  Python            PSF License

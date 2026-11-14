@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, cam %}
+{% block title %}Dashboard{% endblock %}
+{% block sub %}What the cameras are seeing right now.{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="/people/new">{{ icon("plus") }}Enroll person</a>{% endblock %}
+{% block content %}
+<div data-refresh="/partials/stats">{% include "_stats.html" %}</div>
+
+<div class="cols">
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Live cameras</h2><span class="spacer"></span>{% if cameras %}<a class="more" href="/live">Open live view {{ icon("chevron") }}</a>{% endif %}</div>
+      {% if cameras %}
+      <div class="card-body"><div class="cams">{% for c in cameras[:2] %}{{ cam(c) }}{% endfor %}</div></div>
+      {% if cameras | length > 2 %}<div class="card-foot">Showing 2 of {{ cameras | length }} cameras.</div>{% endif %}
+      {% else %}
+      <div class="empty">{{ icon("video") }}<b>No cameras yet</b>Add a webcam or an RTSP stream to start recognizing people.<br><a class="btn btn-primary" href="/cameras">{{ icon("plus") }}Add a camera</a></div>
+      {% endif %}
+    </section>
+
+    <section class="card chart">
+      <div class="card-head"><h2>Activity today</h2><span class="spacer"></span>
+        <div class="legend"><span><i class="k"></i>Recognized</span><span><i class="u"></i>Unknown</span></div></div>
+      <div class="card-body">
+        <svg viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img" aria-label="Detections per hour today. {{ chart.total }} in total.">
+          {% for y, value in chart.grid %}
+          <line class="grid" x1="{{ chart.left }}" x2="{{ chart.width }}" y1="{{ y }}" y2="{{ y }}"/>
+          <text class="axis" x="{{ chart.left - 8 }}" y="{{ y + 3.5 }}" text-anchor="end">{{ value }}</text>
+          {% endfor %}
+          {% for b in chart.bars %}
+          {% if b.known_path %}<path class="known" d="{{ b.known_path }}"/>{% endif %}
+          {% if b.unknown_path %}<path class="unknown" d="{{ b.unknown_path }}"/>{% endif %}
+          <rect class="hit" x="{{ b.slot_x }}" y="{{ chart.plot_top }}" width="{{ b.slot_w }}" height="{{ chart.plot_h }}"
+                {% if b.known or b.unknown %}tabindex="0"{% endif %}
+                data-tip="{{ '%02d:00 – %02d:00' | format(b.hour, (b.hour + 1) % 24) }}&#10;Recognized  {{ b.known }}&#10;Unknown  {{ b.unknown }}"/>
+          {% if b.hour % 3 == 0 %}<text class="axis" x="{{ b.slot_x + b.slot_w / 2 }}" y="{{ chart.height - 5 }}" text-anchor="middle">{{ '%02d' | format(b.hour) }}</text>{% endif %}
+          {% endfor %}
+        </svg>
+      </div>
+      <div class="card-foot">{{ chart.total }} detection{{ '' if chart.total == 1 else 's' }} since midnight, by hour. <a href="/events">See the full log</a></div>
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Logbook</h2><span class="spacer"></span><a class="more" href="/events">All events {{ icon("chevron") }}</a></div>
+      <div data-refresh="/partials/activity?limit=10">{% include "_activity.html" %}</div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Inside now</h2></div>
+      <div data-refresh="/partials/inside">{% include "_inside.html" %}</div>
+    </section>
+  </div>
+</div>
+{% endblock %}

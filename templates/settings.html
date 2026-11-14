@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Settings{% endblock %}
+{% block sub %}Password, backups and how this installation handles data.{% endblock %}
+{% block content %}
+<div class="note note-warn">{{ icon("alert") }}<div><b>Do not connect this system to a door, gate or lift lock.</b>
+  This release has no anti-spoofing: a photo of an enrolled person can be recognized as them. Use it to assist the guard and keep a log.</div></div>
+
+<div class="cols-even">
+  <section class="card">
+    <div class="card-head">{{ icon("key") }}<h2>Admin password</h2></div>
+    <form method="post" action="/settings/password" class="card-body">
+      <label class="field"><span>Current password</span><input type="password" name="current" autocomplete="current-password" required></label>
+      <label class="field"><span>New password</span><input type="password" name="password" minlength="{{ min_password }}" autocomplete="new-password" required><small>At least {{ min_password }} characters.</small></label>
+      <label class="field"><span>Type it again</span><input type="password" name="confirm" minlength="{{ min_password }}" autocomplete="new-password" required></label>
+      <button class="btn btn-primary gap-top">Change password</button>
+      <p class="muted gap-top">You stay signed in for {{ info.session_hours }} hours. Changing the password signs out every other browser.</p>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-head">{{ icon("db") }}<h2>Backup</h2></div>
+    <div class="card-body">
+      <p class="muted">Saves a copy of the database to the <span class="code">backups</span> folder. Backups contain face data, so keep them somewhere safe.</p>
+      <form method="post" action="/settings/backup" class="gap-top"><button class="btn">{{ icon("download") }}Back up now</button></form>
+      {% if backups %}
+      <dl class="kv gap-top">{% for name, mb, ts in backups %}<dt class="mono">{{ name }}</dt><dd class="muted">{{ '%.1f' | format(mb) }} MB · {{ ts | ago }}</dd>{% endfor %}</dl>
+      {% else %}<p class="muted gap-top">No backups yet.</p>{% endif %}
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">{{ icon("shield") }}<h2>Privacy</h2></div>
+    <div class="card-body">
+      <dl class="kv">
+        <dt>Face photos</dt><dd>Never stored</dd>
+        <dt>Stored per person</dt><dd>Face template, name, phone, flat</dd>
+        <dt>Unknown faces</dt><dd>Logged as “unknown”, no image kept</dd>
+        <dt>Log retention</dt><dd>{{ info.retention }} days, then deleted</dd>
+        <dt>Consent notice</dt><dd>{{ info.consent_version }}</dd>
+        <dt>Internet</dt><dd>Not used</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">{{ icon("settings") }}<h2>System</h2></div>
+    <div class="card-body">
+      <dl class="kv">
+        <dt>Version</dt><dd class="mono">{{ version }}</dd>
+        <dt>People / samples</dt><dd>{{ info.people }} / {{ info.samples }}</dd>
+        <dt>Events stored</dt><dd>{{ info.events }}</dd>
+        <dt>Database size</dt><dd>{{ '%.1f' | format(info.db_mb) }} MB</dd>
+        <dt>Match threshold</dt><dd class="mono">{{ info.threshold }}</dd>
+        <dt>Data folder</dt><dd class="mono">{{ info.data_dir }}</dd>
+      </dl>
+    </div>
+  </section>
+</div>
+{% endblock %}
