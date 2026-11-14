@@ -5,6 +5,23 @@ an entry/exit log. Everything runs on one Windows PC inside the building. Nothin
 
 **Read "Limits of this release" before relying on it.**
 
+## Screenshots
+
+Demo data only: the people and cameras are sample entries, not real residents.
+
+| | |
+|---|---|
+| ![Sign-in](screenshots/01-sign-in.jpg) | ![Dashboard](screenshots/02-dashboard.jpg) |
+| **Sign-in** | **Dashboard**: who is inside, today's counts, live cameras, logbook |
+| ![Live view](screenshots/03-live-view.jpg) | ![People](screenshots/04-people.jpg) |
+| **Live view**: blue = recognized, orange = unknown | **People**: search and open any person |
+| ![Person profile](screenshots/05-person-profile.jpg) | ![Enroll](screenshots/06-enroll.jpg) |
+| **Person profile**: activity, face samples, delete | **Enroll**: consent notice shown before any photo is taken |
+| ![Cameras](screenshots/07-cameras.jpg) | ![Events](screenshots/08-events.jpg) |
+| **Cameras**: live tile and status per camera | **Events**: filters and CSV export |
+| ![Settings](screenshots/09-settings.jpg) | ![Phone layout](screenshots/10-phone-layout.jpg) |
+| **Settings**: password, backup, privacy summary | **Phone layout**: the same app on a small screen |
+
 ## What you need
 
 - A Windows 10/11 PC that stays on (Intel i5 / 8 GB RAM handles 2–4 cameras).
